@@ -7,13 +7,17 @@ const favoriteEndpoints = {
 };
 
 const favoriteApi = {
+  // Lấy danh sách yêu thích
   getList: async () => {
     try {
       const response = await privateClient.get(favoriteEndpoints.list);
-
       return { response };
-    } catch (err) { return { err }; }
+    } catch (err) {
+      return { err };
+    }
   },
+
+  // Thêm vào danh sách yêu thích
   add: async ({
     mediaId,
     mediaType,
@@ -32,21 +36,23 @@ const favoriteApi = {
           mediaRate
         }
       );
-
       return { response };
-    } catch (err) { return { err }; }
+    } catch (err) {
+      return { err };
+    }
   },
- remove: async ({ mediaId }) => {
-  try {
-    const response = await privateClient.delete(
-      `user/favorite/${mediaId}`
-    );
-    return { response };
-  } catch (err) {
-    return { err };
-  }
-}
 
+  // Xóa khỏi danh sách yêu thích
+  remove: async ({ favoriteId }) => {
+    try {
+      const response = await privateClient.delete(
+        favoriteEndpoints.remove({ favoriteId })
+      );
+      return { response };
+    } catch (err) {
+      return { err };
+    }
+  }
 };
 
 export default favoriteApi;
